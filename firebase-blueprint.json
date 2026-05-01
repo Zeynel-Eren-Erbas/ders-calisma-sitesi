@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences like selected exam.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "selectedExam": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "selectedExam", "updatedAt"]
+    },
+    "QuestionLog": {
+      "title": "Question Log",
+      "description": "Log of questions solved by the user for a specific subject on a specific date.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "count": { "type": "number" },
+        "date": { "type": "string", "description": "YYYY-MM-DD" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "subject", "count", "date", "createdAt"]
+    },
+    "PomodoroLog": {
+       "title": "Pomodoro Log",
+       "description": "Log of a completed Pomodoro session.",
+       "type": "object",
+       "properties": {
+         "userId": { "type": "string" },
+         "durationMinutes": { "type": "number" },
+         "date": { "type": "string", "description": "YYYY-MM-DD" },
+         "createdAt": { "type": "string" }
+       },
+       "required": ["userId", "durationMinutes", "date", "createdAt"]
+    },
+    "TopicProgress": {
+       "title": "Topic Progress",
+       "description": "Tracks whether a user has completed a specific topic.",
+       "type": "object",
+       "properties": {
+         "userId": { "type": "string" },
+         "topicId": { "type": "string" },
+         "subject": { "type": "string" },
+         "grade": { "type": "number", "description": "9, 10, 11, 12" },
+         "completed": { "type": "boolean" },
+         "updatedAt": { "type": "string" }
+       },
+       "required": ["userId", "topicId", "subject", "grade", "completed", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user account information."
+    },
+    "/questionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/QuestionLog" },
+      "description": "Stores user question solving logs."
+    },
+    "/pomodoroLogs/{logId}": {
+      "schema": { "$ref": "#/entities/PomodoroLog" },
+      "description": "Stores completed pomodoro sessions."
+    },
+    "/topicProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/TopicProgress" },
+      "description": "Stores user completion status for curriculum topics."
+    }
+  }
+}

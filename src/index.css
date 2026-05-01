@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #e0e9ff;
+  --color-brand-200: #c1d3ff;
+  --color-brand-300: #92b1ff;
+  --color-brand-400: #5c85ff;
+  --color-brand-500: #3b66ff;
+  --color-brand-600: #2546eb;
+  --color-brand-700: #1c36d1;
+  --color-brand-800: #1b2eaa;
+  --color-brand-900: #1c2d87;
+  --color-brand-950: #111a4f;
+}
+
+@layer base {
+  body {
+    @apply bg-[#F8FAFC] text-slate-900 antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-md border border-white shadow-[0_8px_30px_rgb(0,0,0,0.04)];
+  }
+  
+  .sidebar-item-active {
+    @apply bg-brand-500 text-white shadow-lg shadow-brand-500/20;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* Datepicker Overrides */
+.react-datepicker {
+  @apply !font-sans !border-none !shadow-2xl !rounded-2xl !overflow-hidden;
+}
+.react-datepicker__header {
+  @apply !bg-white !border-b !border-slate-100 !p-4;
+}
+.react-datepicker__day--selected {
+  @apply !bg-brand-500 !rounded-full;
+}
+.react-datepicker__day:hover {
+  @apply !bg-slate-100 !rounded-full;
+}
